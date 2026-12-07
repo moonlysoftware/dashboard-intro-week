@@ -5,7 +5,7 @@ FROM node:22-alpine AS frontend
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
-COPY tsconfig.json vite.config.js ./
+COPY tsconfig.json vite.config.js postcss.config.js tailwind.config.js ./
 COPY resources ./resources
 RUN npm run build
 
