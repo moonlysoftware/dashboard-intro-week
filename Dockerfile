@@ -26,7 +26,8 @@ RUN apk add --no-cache \
     icu-dev libzip-dev libpng-dev libjpeg-turbo-dev freetype-dev oniguruma-dev \
     && docker-php-ext-configure gd --with-jpeg --with-freetype \
     && docker-php-ext-install pdo_mysql gd intl zip bcmath exif pcntl \
-    && apk del --no-cache .build-deps
+    && apk del --no-cache .build-deps \
+    && chown -R www-data:www-data /var/lib/nginx
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
