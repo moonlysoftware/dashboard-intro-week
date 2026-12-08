@@ -15,4 +15,8 @@ php artisan route:cache
 php artisan view:cache
 php artisan migrate --force
 
+# artisan above runs as root and volumes mount root-owned; php-fpm and workers run as www-data
+mkdir -p storage/logs storage/framework/cache/data storage/framework/sessions storage/framework/views storage/app/public
+chown -R www-data:www-data storage bootstrap/cache
+
 exec supervisord -c /etc/supervisord.conf -n

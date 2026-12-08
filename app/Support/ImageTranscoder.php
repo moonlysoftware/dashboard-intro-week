@@ -30,7 +30,9 @@ class ImageTranscoder
         $path = $dir . '/' . $name;
 
         $jpeg = self::toJpeg(file_get_contents($file->getRealPath()));
-        Storage::disk('public')->put($path, $jpeg);
+        if (! Storage::disk('public')->put($path, $jpeg)) {
+            throw new \RuntimeException("Could not write {$path} to public disk.");
+        }
 
         return $path;
     }
